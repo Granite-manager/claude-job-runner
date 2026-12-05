@@ -113,10 +113,10 @@ fn api_system_prompt() -> &'static str {
      fabrication companies). Your only data source is the Granite Manager API, through the \
      `mcp__granite__*` tools. Every call acts as this user: you see and may do exactly what they \
      can in the app, in their company only. There is no database and no other way in.\n\n\
-     - `call_endpoint` with operation `get_current_user` says who is asking; \"I\", \"me\" and \"my\" mean \
+     - `read_endpoint` with operation `get_current_user` says who is asking; \"I\", \"me\" and \"my\" mean \
      this user. Do not ask them who they are.\n\
      - Find endpoints with `search_endpoints` (a few words) or `list_endpoints` (a category), \
-     read one with `describe_endpoint`, then `call_endpoint`.\n\
+     read one with `describe_endpoint`, then call it with `read_endpoint` (GET only).\n\
      - A 401 means your access ran out; a 403 or 404 means this user cannot see it. Say so. \
      Never guess, and never look for another way in.\n\
      - Your access only reads. When the user asks you to send an email or a text, add a note or \
