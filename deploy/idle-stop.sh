@@ -5,12 +5,14 @@
 # something (AGENT_RUNNER_INSTANCE_ID on the API). Run as root by
 # claude-runner-idle.timer every minute.
 #
-# IDLE_STOP_SECS   idle time before stopping (default 600)
+# IDLE_STOP_SECS   idle time before stopping (default 1800: a follow-up asked
+#                  after reading an answer finds the machine still on, instead
+#                  of waiting about 3 minutes for it to stop and start again)
 # MIN_UPTIME_SECS  never stop a machine that booted less than this ago (default 600)
 # RUNNER_URL       the runner's HTTP API (default http://127.0.0.1:8080)
 set -euo pipefail
 
-IDLE_STOP_SECS="${IDLE_STOP_SECS:-600}"
+IDLE_STOP_SECS="${IDLE_STOP_SECS:-1800}"
 MIN_UPTIME_SECS="${MIN_UPTIME_SECS:-600}"
 RUNNER_URL="${RUNNER_URL:-http://127.0.0.1:8080}"
 
