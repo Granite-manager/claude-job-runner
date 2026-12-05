@@ -183,7 +183,7 @@ them and is started on demand:
   in another region) on the API, and that permission on its role.
 * `deploy/idle-stop.sh`, run every minute by `claude-runner-idle.timer` as
   root, powers the machine off once `GET /idle` reports no running job for
-  `IDLE_STOP_SECS` (default 600) and the machine has been up for at least
+  `IDLE_STOP_SECS` (default 1800) and the machine has been up for at least
   `MIN_UPTIME_SECS` (default 600). The instance must have
   `InstanceInitiatedShutdownBehavior=stop` so a power-off stops rather
   than terminates it. Settings go in `/etc/claude-job-runner/idle.env`.
@@ -302,7 +302,7 @@ All settings come from the environment (a `.env` file is loaded if present).
 | `HTTP_ADDR`                | `127.0.0.1:8080`   | Bind address of the API                              |
 | `REQUEUE_PENDING_ON_START` | `true`             | Reset orphaned `pending` rows; set `false` with several workers |
 | `CLAUDE_BIN`               | `claude`           | Executable to run                                    |
-| `CLAUDE_MODEL`             | `opus`             | `--model`                                            |
+| `CLAUDE_MODEL`             | `sonnet`           | `--model`                                            |
 | `CLAUDE_MAX_TURNS`         | `50`               | `--max-turns`                                        |
 | `CLAUDE_MAX_BUDGET_USD`    | (none)             | `--max-budget-usd`                                   |
 | `CLAUDE_TIMEOUT_SECS`      | `1800`             | Wall-clock limit per job; the process is killed      |
