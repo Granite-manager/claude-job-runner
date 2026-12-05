@@ -115,7 +115,7 @@ fn tool_step(name: &str, input: &Value) -> Option<String> {
                 Some(op) => format!("Reading how {} works", words(op)),
                 None => "Reading the API".to_owned(),
             },
-            "call_endpoint" => text("operation_id").map_or_else(
+            "read_endpoint" | "call_endpoint" => text("operation_id").map_or_else(
                 || "Fetching data".to_owned(),
                 api_call,
             ),
@@ -181,7 +181,7 @@ mod tests {
     fn tool_calls_read_as_plain_words() {
         let line = assistant(&serde_json::json!([
             { "type": "text", "text": "Let me look." },
-            { "type": "tool_use", "name": "mcp__granite__call_endpoint",
+            { "type": "tool_use", "name": "mcp__granite__read_endpoint",
               "input": { "operation_id": "list_deal_activities" } },
             { "type": "tool_use", "name": "mcp__granite__call_endpoint",
               "input": { "operation_id": "get_current_user" } },
