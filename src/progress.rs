@@ -115,10 +115,22 @@ fn tool_step(name: &str, input: &Value) -> Option<String> {
                 Some(op) => format!("Reading how {} works", words(op)),
                 None => "Reading the API".to_owned(),
             },
-            "read_endpoint" | "call_endpoint" => text("operation_id").map_or_else(
+            "call_endpoint" | "read_endpoint" => text("operation_id").map_or_else(
                 || "Fetching data".to_owned(),
                 api_call,
             ),
+            "read_endpoints" => {
+                let reads = input.get("reads").and_then(Value::as_array);
+                let first = reads
+                    .and_then(|reads| reads.first())
+                    .and_then(|read| read.get("operation_id"))
+                    .and_then(Value::as_str);
+                match (first, reads.map_or(0, Vec::len)) {
+                    (Some(op), 1) => api_call(op),
+                    (Some(op), count) => format!("{} and {} more", api_call(op), count - 1),
+                    (None, _) => "Fetching data".to_owned(),
+                }
+            }
             other => format!("Using {}", words(other)),
         });
     }
@@ -181,7 +193,7 @@ mod tests {
     fn tool_calls_read_as_plain_words() {
         let line = assistant(&serde_json::json!([
             { "type": "text", "text": "Let me look." },
-            { "type": "tool_use", "name": "mcp__granite__read_endpoint",
+            { "type": "tool_use", "name": "mcp__granite__call_endpoint",
               "input": { "operation_id": "list_deal_activities" } },
             { "type": "tool_use", "name": "mcp__granite__call_endpoint",
               "input": { "operation_id": "get_current_user" } },
@@ -192,6 +204,14 @@ mod tests {
             { "type": "tool_use", "name": "Bash",
               "input": { "command": "python3 x.py", "description": "Totaling sales by month" } },
             { "type": "tool_use", "name": "Unheard", "input": {} },
+            { "type": "tool_use", "name": "mcp__granite__read_endpoint",
+              "input": { "operation_id": "get_deal_notes" } },
+            { "type": "tool_use", "name": "mcp__granite__read_endpoints",
+              "input": { "reads": [{ "operation_id": "list_deal_emails" },
+                                   { "operation_id": "list_deal_activities" },
+                                   { "operation_id": "get_deal_notes" }] } },
+            { "type": "tool_use", "name": "mcp__granite__read_endpoints",
+              "input": { "reads": [{ "operation_id": "search_customers" }] } },
         ]));
         assert_eq!(
             steps_of(&line),
@@ -201,6 +221,9 @@ mod tests {
                 "Searching Granite Manager for “deals by stage”",
                 "Designing sales.html",
                 "Totaling sales by month",
+                "Looking up deal notes",
+                "Looking up deal emails and 2 more",
+                "Looking up customers",
             ]
         );
     }
