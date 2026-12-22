@@ -28,7 +28,7 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sqlx = { version = "0.9", default-features = false, features = ["json", "mysql", "runtime-tokio", "tls-rustls"] }
 thiserror = "2.0"
-tokio = { version = "1.53", features = ["macros", "rt"] }
+tokio = { version = "1.55", features = ["macros", "rt"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -43,7 +43,7 @@ missing_errors_doc = "allow"
 bytes = "1.12"
 dotenvy.workspace = true
 http-body-util = "0.1"
-hyper = { version = "1.11", features = ["http1", "server"] }
+hyper = { version = "1.13", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["http1", "server", "server-graceful", "tokio"] }
 reqwest.workspace = true
 rustls.workspace = true
